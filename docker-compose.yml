@@ -1,0 +1,24 @@
+services:
+
+  spark-job:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    volumes:
+      - ./data:/app/data
+    environment:
+      - RAW_DATA_PATH=/app/data/raw
+      - PROCESSED_DATA_PATH=/app/data/processed
+
+  api:
+    build:
+      context: ./api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/processed:/app/data/processed
+    environment:
+      - PROCESSED_DATA_PATH=/app/data/processed
+    depends_on:
+      spark-job:
+        condition: service_completed_successfully

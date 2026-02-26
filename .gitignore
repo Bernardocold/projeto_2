@@ -1,0 +1,9 @@
+data/raw/*.parquet
+data/processed/
+
+.claude/
+__pycache__/
+*.py[cod]
+*.pdf
+.env
+.DS_Store
